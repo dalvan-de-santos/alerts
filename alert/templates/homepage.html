@@ -1,0 +1,47 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <script src="https://unpkg.com/htmx.org@1.9.10"></script>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+
+    
+</head>
+<body>
+    <h1>Produtos</h1>
+<ul class="produtos-lista">
+    {% for produto in produtos %}
+        <li class="produto-item">
+            <span class="produto-nome">{{ produto.name }}</span>
+            <span class="produto-preco">R$ {{ produto.price }}</span>
+        </li>
+    {% endfor %}
+</ul>
+
+
+    
+    <div id="last-sale"
+         hx-get="/last-sale/"
+         hx-trigger="load, every 10s"
+         hx-swap="none"
+         hx-on="htmx:afterRequest: showToast(event)">
+    </div>
+
+    
+    <div id="toast"></div>
+
+    <script>
+        function showToast(event) {
+            const toast = document.getElementById("toast");
+            toast.innerHTML = event.detail.xhr.responseText;
+            toast.className = "show";
+            setTimeout(() => { toast.className = toast.className.replace("show", ""); }, 5000);
+        }
+    </script>
+
+</body>
+</html>
